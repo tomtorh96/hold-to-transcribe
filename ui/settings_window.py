@@ -38,7 +38,7 @@ class SettingsWindow:
 
         ttk.Label(
             frame,
-            text="Hold the hotkey to record. Release to transcribe. Each note is saved as Note-<time>.txt",
+            text="Hold the hotkey to record. Release to transcribe with whisper-large-v3-turbo (INT8).",
             wraplength=480,
         ).grid(row=0, column=0, columnspan=3, sticky=tk.W, **pad)
 
@@ -154,6 +154,8 @@ class SettingsWindow:
             output_dir=output,
             development_mode=bool(self._dev_mode_var.get()),
             model_id=self.settings.model_id,
+            compute_type=self.settings.compute_type,
+            device=self.settings.device,
             sample_rate=self.settings.sample_rate,
         )
         updated.save()

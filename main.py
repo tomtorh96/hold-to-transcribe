@@ -1,5 +1,5 @@
 """
-Hold-to-transcribe: background push-to-talk using openai/whisper-large-v3.
+Hold-to-transcribe: background push-to-talk using openai/whisper-large-v3-turbo via faster-whisper (INT8).
 
 Run: run.bat (tray only) or python main.py
 Settings live in the system tray. On first run, the model downloads from Hugging Face.

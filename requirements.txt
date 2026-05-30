@@ -1,10 +1,7 @@
-transformers>=4.40.0
-torch>=2.0.0
-torchaudio>=2.0.0
+faster-whisper>=1.1.0
 sounddevice>=0.4.6
 numpy>=1.24.0
 keyboard>=0.13.5
 pystray>=0.19.5
 Pillow>=10.0.0
-accelerate>=0.27.0
 winotify>=1.1.0

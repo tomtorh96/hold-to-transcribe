@@ -21,6 +21,8 @@ class HoldToTranscribeApp:
         self._recorder = AudioRecorder(sample_rate=self.settings.sample_rate)
         self._transcriber = WhisperTranscriber(
             model_id=self.settings.model_id,
+            compute_type=self.settings.compute_type,
+            device=self.settings.device,
             on_status=self._set_status,
         )
         self._hotkey: Optional[HoldToRecordHotkey] = None
@@ -92,11 +94,10 @@ class HoldToTranscribeApp:
                 on_recording_stop=self._on_recording_stop,
                 on_status=self._set_status,
             )
-        else:
-            self._hotkey.update(
-                self.settings.hotkey,
-                self.settings.activation_hold_ms,
-            )
+        self._hotkey.update(
+            self.settings.hotkey,
+            self.settings.activation_hold_ms,
+        )
 
     def _on_settings_saved(self, settings: Settings) -> None:
         from console_utils import setup_console
@@ -136,8 +137,15 @@ class HoldToTranscribeApp:
         draw.rectangle((28, 46, 36, 58), fill=(255, 255, 255, 255))
         return img
 
+    def _load_model(self) -> None:
+        try:
+            self._transcriber.load()
+        except Exception as exc:
+            self._set_status(f"Model load failed: {exc}")
+            notify("Model load failed", str(exc))
+
     def run(self) -> None:
-        threading.Thread(target=self._transcriber.load, daemon=True).start()
+        threading.Thread(target=self._load_model, daemon=True).start()
         self._apply_hotkey()
 
         menu = Menu(
@@ -151,4 +159,8 @@ class HoldToTranscribeApp:
             menu,
         )
         self._set_status("Running in background.")
+        notify(
+            "Hold to Transcribe",
+            f"Listening for hold on [{self.settings.hotkey}].",
+        )
         self._tray.run()

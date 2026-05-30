@@ -25,7 +25,7 @@ if not exist "%VENV_PY%" (
 
 echo Using: %VENV_PY%
 echo.
-echo Checking dependencies (first run may take several minutes)...
+echo Checking dependencies (first run downloads faster-whisper model files)...
 "%VENV_PY%" -m pip install --upgrade pip
 if errorlevel 1 goto :pip_failed
 
